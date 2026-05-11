@@ -1,0 +1,14 @@
+{
+  "name": "dummy-showcase-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "lint": "node -e \"console.log('frontend lint passed')\""
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

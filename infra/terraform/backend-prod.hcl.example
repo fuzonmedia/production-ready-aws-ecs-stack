@@ -1,0 +1,5 @@
+bucket         = "dummy-showcase-terraform-state-prod"
+key            = "showcaseapp/prod/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "dummy-showcase-terraform-locks"
+encrypt        = true

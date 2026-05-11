@@ -1,0 +1,56 @@
+name: Deploy ECS (Manual Reference)
+
+# This workflow is for reference and manual testing only.
+# It does NOT run automatically on push to main.
+# Trigger manually via GitHub UI with your own credentials and values.
+# Replace all placeholder values before use.
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - prod
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment || 'staging' }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Install deployment tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext-base
+
+      - name: Load environment variables
+        run: |
+          if [ "${{ github.event.inputs.environment || 'staging' }}" = "prod" ]; then
+            cp scripts/.env.deploy.prod.example /tmp/deploy.env
+          else
+            cp scripts/.env.deploy.staging.example /tmp/deploy.env
+          fi
+
+      - name: Deploy ECS services
+        run: |
+          chmod +x scripts/deploy-ecs-local.sh
+          source /tmp/deploy.env
+          ./scripts/deploy-ecs-local.sh

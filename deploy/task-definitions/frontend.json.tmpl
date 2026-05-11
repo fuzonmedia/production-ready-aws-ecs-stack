@@ -1,0 +1,38 @@
+{
+  "family": "${FRONTEND_TASK_FAMILY}",
+  "executionRoleArn": "${ECS_TASK_EXECUTION_ROLE_ARN}",
+  "taskRoleArn": "${ECS_TASK_ROLE_ARN}",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "runtimePlatform": {
+    "cpuArchitecture": "${ECS_CPU_ARCH}",
+    "operatingSystemFamily": "${ECS_OS_FAMILY}"
+  },
+  "cpu": "${FRONTEND_TASK_CPU}",
+  "memory": "${FRONTEND_TASK_MEMORY}",
+  "containerDefinitions": [
+    {
+      "name": "frontend",
+      "image": "${FRONTEND_IMAGE}",
+      "essential": true,
+      "portMappings": [
+        { "containerPort": 3000, "protocol": "tcp" }
+      ],
+      "environment": [
+        { "name": "API_URL", "value": "${API_URL}" },
+        { "name": "NEXT_PUBLIC_API_URL", "value": "${NEXT_PUBLIC_API_URL}" },
+        { "name": "NEXTAUTH_URL", "value": "${NEXTAUTH_URL}" },
+        { "name": "NEXTAUTH_SECRET", "value": "${NEXTAUTH_SECRET}" },
+        { "name": "NODE_ENV", "value": "${NODE_ENV}" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "${FRONTEND_LOG_GROUP}",
+          "awslogs-region": "${AWS_REGION}",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}

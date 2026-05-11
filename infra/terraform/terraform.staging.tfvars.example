@@ -1,0 +1,28 @@
+aws_region          = "us-east-1"
+project_name        = "showcaseapp"
+environment         = "staging"
+vpc_id              = "vpc-0123456789dummy"
+public_subnet_ids   = ["subnet-aaa111", "subnet-bbb222"]
+private_subnet_ids  = ["subnet-ccc333", "subnet-ddd444"]
+domain_name         = "staging.example-showcase.dev"
+create_route53_zone = true
+
+db_password = "replace-with-real-password"
+
+api_environment = {
+  APP_NAME = "Dummy Showcase API STAGING"
+}
+
+worker_environment = {
+  WORKER_LABEL = "dummy-staging-worker"
+}
+
+frontend_environment = {
+  SHOWCASE_THEME = "staging"
+}
+
+tags = {
+  Owner      = "portfolio"
+  ManagedBy  = "terraform"
+  Repository = "dummy-showcase"
+}

@@ -1,0 +1,11 @@
+.env.backend
+.env.frontend
+scripts/.env.deploy.staging
+scripts/.env.deploy.prod
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.pyc
+__pycache__/
+node_modules/
+.DS_Store

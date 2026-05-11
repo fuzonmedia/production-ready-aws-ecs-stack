@@ -1,0 +1,35 @@
+{
+  "family": "${WORKER_TASK_FAMILY}",
+  "executionRoleArn": "${ECS_TASK_EXECUTION_ROLE_ARN}",
+  "taskRoleArn": "${ECS_TASK_ROLE_ARN}",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "runtimePlatform": {
+    "cpuArchitecture": "${ECS_CPU_ARCH}",
+    "operatingSystemFamily": "${ECS_OS_FAMILY}"
+  },
+  "cpu": "${WORKER_TASK_CPU}",
+  "memory": "${WORKER_TASK_MEMORY}",
+  "containerDefinitions": [
+    {
+      "name": "worker",
+      "image": "${WORKER_IMAGE}",
+      "essential": true,
+      "environment": [
+        { "name": "DATABASE_HOST", "value": "${DATABASE_HOST}" },
+        { "name": "DATABASE_NAME", "value": "${DATABASE_NAME}" },
+        { "name": "DATABASE_USER", "value": "${DATABASE_USER}" },
+        { "name": "DATABASE_PASSWORD", "value": "${DATABASE_PASSWORD}" },
+        { "name": "REDIS_URL", "value": "${REDIS_URL}" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "${WORKER_LOG_GROUP}",
+          "awslogs-region": "${AWS_REGION}",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}

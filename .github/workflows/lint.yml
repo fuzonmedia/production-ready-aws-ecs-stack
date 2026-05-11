@@ -1,0 +1,39 @@
+name: Lint (Manual Reference)
+
+# This workflow is for reference and manual testing only.
+# It does NOT run automatically on push/pull_request.
+# Trigger manually via GitHub UI or API if needed.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install backend lint tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff
+
+      - name: Run backend lint
+        run: ruff check backend
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run frontend lint
+        run: |
+          cd frontend
+          npm install
+          npm run lint

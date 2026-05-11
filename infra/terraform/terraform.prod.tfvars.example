@@ -1,0 +1,28 @@
+aws_region          = "us-east-1"
+project_name        = "showcaseapp"
+environment         = "prod"
+vpc_id              = "vpc-0123456789dummy"
+public_subnet_ids   = ["subnet-eee555", "subnet-fff666"]
+private_subnet_ids  = ["subnet-ggg777", "subnet-hhh888"]
+domain_name         = "example-showcase.dev"
+create_route53_zone = true
+
+db_password = "replace-with-real-password"
+
+api_environment = {
+  APP_NAME = "Dummy Showcase API PROD"
+}
+
+worker_environment = {
+  WORKER_LABEL = "dummy-prod-worker"
+}
+
+frontend_environment = {
+  SHOWCASE_THEME = "prod"
+}
+
+tags = {
+  Owner      = "portfolio"
+  ManagedBy  = "terraform"
+  Repository = "dummy-showcase"
+}
